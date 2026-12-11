@@ -1,0 +1,149 @@
+<html><head>
+<meta http-equiv="content-type" content="text/html; charset=windows-1250"></head><body><h2>The simulation model</h2>
+
+The simulation model consists of the following OMNeT++ modules:
+<ol>
+<li>A number of mobile users. In the first stages of the model you can 
+implement two identical users, then you can consider a number of 
+<i>K</i> users, organized as an array of users.
+
+</li><li>A scheduler. The scheduler reads the lengths of users' queues and 
+implements a scheduling algorithm that allocates a number of radio 
+channels to each user. Then it informs each users how many radio blocks to 
+send during the current scheduling cycle. <br>
+
+You can consider that the total number of radio channels is <i>B</i>, for 
+example B=30 in LTE. The scheduler is activated every TB ms (a scheduling cycle). The value 
+of the scheduling cycle is 1 ms in LTE.
+
+</li><li>A sink. The sink models the destination of the data. When the data packets created by an 
+user arrive to the sink module, the sink simply deletes the OMNeT++ messages representing 
+the data packets. Also, the sink is used to collect statistics about the simulation, 
+statistics that can be for each user and for the entire system. This statistical information 
+can be: the number of data packets that arrive to the sink, the mean, minimum and maximum 
+delay of the data packets, etc. <br><br>
+
+
+A possible general model for the lte network is shown here:<p>
+
+<img src="LTE_scheduling_files/lte_scheduling_ned_temH.png">
+
+</p><p>
+
+
+</p></li></ol>
+
+A user consists of a source module (or generator) and a buffer module, 
+implemented as a queue. The generator generates a number of data packets 
+at certain time intervals. The data packets are stored in the buffer. When 
+the scheduler informs the user that it can send a number of, e.g. <i>m</i> 
+data packets, then the firsts <i>m</i> data packets from the buffer are 
+send to the destination (the sink module). <br><br>
+
+
+A possible general model for an user is shown here:<p>
+
+<img src="LTE_scheduling_files/oneuser_ned_v2_temH.jpg">
+
+</p><p>
+
+We can consider that all data packets have a fixed length. <br><br>
+
+In the OMNeT directories there is one called "samples", with different 
+simulation models implemented in OMNeT++. From these samples, you
+can use as a starting point for your model the sources from the "fifo" 
+system.
+
+</p><h3>A simplified scheduling algorithm:</h3>
+
+You can first implement the simulation model described above using a fixed channel 
+allocation scheduling algorithm, e.g., at each scheduling cycle, each user receives a fix 
+number of PRBs.
+
+In each channel a user puts a data packet (called a radio block) from its queue.
+
+
+<h3>More realistic scheduling algorithms:</h3>
+
+A good scheduling algorithm for radio networks (like LTE, 5G, etc) allocates channels to 
+users as long as there are remaining channels (PRBs) and there is more data in users' 
+queues.
+
+Hence, the channel allocations stops when at least one of these conditions is met:
+
+<ol>
+
+<li>all radio channels (PRBs) have been allocated 
+
+</li><li>all packets from all queues have been transmitted (all queues are empty).
+
+</li></ol> 
+
+
+Implement other scheduling algorithms and compare their performance.
+
+
+<ul>
+
+
+
+<li>Control the network load and represent graphically, for each of the implemented 
+algorithms, the mean delay of the data packets of the users as a function of the network 
+load, e.g. for network load of 30%, 50%, 70% and 90%.
+
+</li><li>Compare the performance of the users (the mean delay here) when the users have different
+weights W[i]. For example, you have two high priority (HP) users with W[i]=6 or 8, 5 medium
+priority users (MP) with W[i]=2 and 3 low priority users (LP) with W[i]=1.
+
+
+
+<!--
+<li>Implement the PF (proportional fair) channel dependent scheduling 
+algorithm: you have to model (randomly) the quality of the radio channel 
+for each user. 
+
+
+For each user it will be computed a parameter p, as a 
+product of its radio link quality Wq and the time elapsed since it was 
+served last time Wt. 
+
+The users will be served in the decreasing order of 
+their weights. The results will be more interesting if you have more 
+users than can be served in one scheduling cycle. For example, each 
+"winning" user receive 10 PRBs, but there are more than 3 users sharing 
+the existing PRBs.
+
+
+<li>Implement a scheduling algorithm that can give priority to some category 
+of users (e.g. users that perform real-time traffic) so that they must 
+receive a certain throughput.
+
+
+
+<li>Compare the performance of two scheduling 
+algorithms
+
+-->
+
+
+</li></ul>
+
+More information about scheduling algorithms can be found <a href="https://staff.cs.upt.ro/~todinca/cad/Scheduling_algorithms.pdf"> here </a>
+
+
+
+<!--
+<li>Use a FLC to adjust users' weights such that the packet delay of 
+high priority users will not exceed a certain limit, or, the high 
+priority users will achieve a certain throghput.
+
+
+<br><br>
+
+The code of the FLC can be found <a href="FLC_Omnet.zip"> here </a>
+-->
+
+
+
+ 
+</body></html>
